@@ -1,0 +1,18 @@
+// Copyright (c) 2026 Edward Boggis-Rolfe All rights reserved.
+
+#import "json/json.idl"
+
+namespace json_test
+{
+    interface i_json_test
+    {
+        // Exercises all json::v1::object construction, serialisation and deserialisation paths.
+        int test_json_objects();
+
+        // Roundtrips a json::v1::object through the RPC marshaller and returns it unchanged.
+        int test_json_serialisation(const json::v1::object& in, [out] json::v1::object& out);
+
+        // Placeholder: validates connectivity to an external database service by name.
+        int simple_database_test(const std::string& app_name);
+    };
+}

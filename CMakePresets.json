@@ -1,0 +1,42 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "Base",
+            "hidden": true,
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "CMAKE_RULE_MESSAGES": "OFF",
+                "CMAKE_VERBOSE_MAKEFILE": "OFF",
+                "CANOPY_JSON_BUILD_TEST": "OFF"
+            }
+        },
+        {
+            "name": "Debug",
+            "displayName": "Debug build with tests",
+            "binaryDir": "${sourceDir}/build_debug",
+            "inherits": "Base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CANOPY_JSON_BUILD_TEST": "ON",
+                "CANOPY_USE_TELEMETRY": "OFF",
+                "CANOPY_USE_CONSOLE_TELEMETRY": "OFF",
+                "CANOPY_USE_LOGGING": "OFF",
+                "CANOPY_LOGGING_LEVEL": "2"
+            }
+        },
+        {
+            "name": "Release",
+            "displayName": "Release build",
+            "binaryDir": "${sourceDir}/build_release",
+            "inherits": "Base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CANOPY_LOGGING_LEVEL": "2"
+            }
+        }
+    ]
+}
