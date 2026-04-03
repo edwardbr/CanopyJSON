@@ -1,87 +1,60 @@
 // Copyright (c) 2026 Edward Boggis-Rolfe All rights reserved.
 
-#include <cstdio>
-#include <cstring>
+#include <gtest/gtest.h>
 
 #include "json_test_impl.h"
 
-// ---------------------------------------------------------------------------
-// Minimal test runner — no external test framework dependency.
-// Returns 0 if all tests pass, 1 on the first failure.
-// ---------------------------------------------------------------------------
-
-int main()
+namespace json_test
 {
-    json_test::json_test_impl impl;
-    int result;
 
-    // --- test_json_objects --------------------------------------------------
-
-    result = impl.test_json_objects();
-    if (result != 0)
+    TEST(JsonObjects, AllChecks)
     {
-        std::fprintf(stderr, "FAILED  test_json_objects (returned %d)\n", result);
-        return 1;
+        json_test_impl impl;
+        ASSERT_EQ(0, impl.test_json_objects());
     }
-    std::printf("PASSED  test_json_objects\n");
 
-    // --- test_json_serialisation --------------------------------------------
-
+    TEST(JsonSerialisation, NullRoundtrip)
     {
-        // Null roundtrip
+        json_test_impl impl;
         json::v1::object in(nullptr);
         json::v1::object out;
-        result = impl.test_json_serialisation(in, out);
-        if (result != 0 || out != in)
-        {
-            std::fprintf(stderr, "FAILED  test_json_serialisation/null (returned %d)\n", result);
-            return 1;
-        }
+        ASSERT_EQ(0, impl.test_json_serialisation(in, out));
+        ASSERT_EQ(in, out);
+    }
 
-        // String roundtrip
-        in = json::v1::object(std::string("hello"));
-        out = json::v1::object(nullptr);
-        result = impl.test_json_serialisation(in, out);
-        if (result != 0 || out != in)
-        {
-            std::fprintf(stderr, "FAILED  test_json_serialisation/string (returned %d)\n", result);
-            return 1;
-        }
+    TEST(JsonSerialisation, StringRoundtrip)
+    {
+        json_test_impl impl;
+        json::v1::object in(std::string("hello"));
+        json::v1::object out;
+        ASSERT_EQ(0, impl.test_json_serialisation(in, out));
+        ASSERT_EQ(in, out);
+    }
 
-        // Number roundtrip
-        in = json::v1::object(42L);
-        out = json::v1::object(nullptr);
-        result = impl.test_json_serialisation(in, out);
-        if (result != 0 || out != in)
-        {
-            std::fprintf(stderr, "FAILED  test_json_serialisation/number (returned %d)\n", result);
-            return 1;
-        }
+    TEST(JsonSerialisation, NumberRoundtrip)
+    {
+        json_test_impl impl;
+        json::v1::object in(42L);
+        json::v1::object out;
+        ASSERT_EQ(0, impl.test_json_serialisation(in, out));
+        ASSERT_EQ(in, out);
+    }
 
-        // Map roundtrip
+    TEST(JsonSerialisation, MapRoundtrip)
+    {
+        json_test_impl impl;
         json::v1::map m;
         m.emplace("key", json::v1::object("value"));
-        in = json::v1::object(m);
-        out = json::v1::object(nullptr);
-        result = impl.test_json_serialisation(in, out);
-        if (result != 0 || out != in)
-        {
-            std::fprintf(stderr, "FAILED  test_json_serialisation/map (returned %d)\n", result);
-            return 1;
-        }
+        json::v1::object in(m);
+        json::v1::object out;
+        ASSERT_EQ(0, impl.test_json_serialisation(in, out));
+        ASSERT_EQ(in, out);
     }
-    std::printf("PASSED  test_json_serialisation\n");
 
-    // --- simple_database_test -----------------------------------------------
-
-    result = impl.simple_database_test("test_app");
-    if (result != 0)
+    TEST(JsonDatabase, SimpleDatabaseTest)
     {
-        std::fprintf(stderr, "FAILED  simple_database_test (returned %d)\n", result);
-        return 1;
+        json_test_impl impl;
+        ASSERT_EQ(0, impl.simple_database_test("test_app"));
     }
-    std::printf("PASSED  simple_database_test\n");
 
-    std::printf("\nAll tests passed.\n");
-    return 0;
-}
+} // namespace json_test

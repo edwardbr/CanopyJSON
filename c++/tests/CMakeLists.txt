@@ -24,13 +24,13 @@ target_link_libraries(
           json_idl
           rpc::rpc
           yas_common
+          GTest::gtest_main
           ${CANOPY_LIBRARIES})
 
 target_compile_options(json_test PRIVATE ${CANOPY_COMPILE_OPTIONS} ${CANOPY_WARN_OK})
 target_link_options(json_test PRIVATE ${CANOPY_LINK_EXE_OPTIONS})
 
-add_test(NAME json_test COMMAND json_test)
-# Skip gtest_discover_tests when using AddressSanitizer due to protobuf container - overflow false positives
+# Skip gtest_discover_tests when using AddressSanitizer due to protobuf container-overflow false positives
 if(NOT CANOPY_DEBUG_ADDRESS)
   include(GoogleTest)
   gtest_discover_tests(json_test)

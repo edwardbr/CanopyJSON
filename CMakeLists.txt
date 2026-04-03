@@ -15,11 +15,25 @@ set(CANOPY_JSON_SOURCE_DIR
     "${CMAKE_CURRENT_SOURCE_DIR}"
     CACHE INTERNAL "Root of the CanopyJson source tree")
 
+option(CANOPY_JSON_BUILD_TEST "Build CanopyJson tests" OFF)
+
 if("${CMAKE_CURRENT_SOURCE_DIR}" PATH_EQUAL "${CMAKE_SOURCE_DIR}")
   # Standalone build: pull in Canopy and configure output directories.
+  # CANOPY_BUILD_TEST must be ON when our tests are enabled so that Canopy
+  # builds googletest (GTest::gtest_main) which our test targets depend on.
   set(CANOPY_BUILD_TEST
       OFF
       CACHE BOOL "" FORCE)
+  # CANOPY_BUILD_GTEST enables googletest without pulling in all of Canopy's own tests.
+  if(CANOPY_JSON_BUILD_TEST)
+    set(CANOPY_BUILD_GTEST
+        ON
+        CACHE BOOL "" FORCE)
+  else()
+    set(CANOPY_BUILD_GTEST
+        OFF
+        CACHE BOOL "" FORCE)
+  endif()
   set(CANOPY_BUILD_DEMOS
       OFF
       CACHE BOOL "" FORCE)
@@ -39,7 +53,6 @@ endif()
 
 add_subdirectory(interface)
 
-option(CANOPY_JSON_BUILD_TEST "Build CanopyJson tests" OFF)
 if(CANOPY_JSON_BUILD_TEST)
   add_subdirectory(c++/tests)
 endif()
